@@ -15,6 +15,9 @@
   $speed: 0.5;
 
   .lightrope {
+    --xmas-bulb-1: #{$bulb-color-1};
+    --xmas-bulb-2: #{$bulb-color-2};
+    --xmas-bulb-3: #{$bulb-color-3};
     text-align: center;
     white-space: nowrap;
     overflow: hidden;
@@ -38,19 +41,19 @@
       border-radius: 50%;
       margin: $globe-spacing/2;
       display: inline-block;
-      background: rgba(149,208,65,1);
-      box-shadow: 0px $globe-height/6 $globe-width*2 $globe-spread rgba(149,208,65,1);
+      background: bulb(1);
+      box-shadow: 0px $globe-height/6 $globe-width*2 $globe-spread bulb(1);
       animation-name: flash-1;
       animation-duration: 2s;
       &:nth-child(2n+1) {
-        background: rgba(11,162,179,1);
-        box-shadow: 0px $globe-height/6 $globe-width*2 $globe-spread rgba(11,162,179,0.5);
+        background: bulb(2);
+        box-shadow: 0px $globe-height/6 $globe-width*2 $globe-spread bulb(2, 0.5);
         animation-name: flash-2;
         animation-duration: 0.4s;
       }
       &:nth-child(4n+2) {
-        background: rgba(17,104,205,1);
-        box-shadow: 0px $globe-height/6 $globe-width*2 $globe-spread rgba(17,104,205,1);
+        background: bulb(3);
+        box-shadow: 0px $globe-height/6 $globe-width*2 $globe-spread bulb(3);
         animation-name: flash-3;
         animation-duration: 1.1s / $speed;
       }
@@ -89,22 +92,22 @@
     }
   }
   @keyframes flash-1 {
-      0%, 100% { background: rgba(149,208,65,1);
-      box-shadow: 0px $globe-height/6 $globe-width*2 $globe-spread rgba(149,208,65,1);}
-      50% { background: rgba(17,104,205,$light-off-opacity);
-      box-shadow: 0px $globe-height/6 $globe-width*2 $globe-spread rgba(17,104,205,0.2);}
+      0%, 100% { background: bulb(1);
+      box-shadow: 0px $globe-height/6 $globe-width*2 $globe-spread bulb(1);}
+      50% { background: bulb(3, $light-off-opacity);
+      box-shadow: 0px $globe-height/6 $globe-width*2 $globe-spread bulb(3, 0.2);}
   }
   @keyframes flash-2 {
-      0%, 100% { background: rgba(11,162,179,1);
-      box-shadow: 0px $globe-height/6 $globe-width*2 $globe-spread rgba(11,162,179,1);}
-      50% { background: rgba(11,162,179,$light-off-opacity);
-      box-shadow: 0px $globe-height/6 $globe-width*2 $globe-spread rgba(149,208,65,0.2);}
+      0%, 100% { background: bulb(2);
+      box-shadow: 0px $globe-height/6 $globe-width*2 $globe-spread bulb(2);}
+      50% { background: bulb(2, $light-off-opacity);
+      box-shadow: 0px $globe-height/6 $globe-width*2 $globe-spread bulb(1, 0.2);}
   }
   @keyframes flash-3 {
-      0%, 100% { background: rgba(17,104,205,1);
-      box-shadow: 0px $globe-height/6 $globe-width*2 $globe-spread rgba(17,104,205,1);}
-      50% { background: rgba(17,104,205,$light-off-opacity);
-      box-shadow: 0px $globe-height/6 $globe-width*2 $globe-spread rgba(17,104,205,0.2);}
+      0%, 100% { background: bulb(3);
+      box-shadow: 0px $globe-height/6 $globe-width*2 $globe-spread bulb(3);}
+      50% { background: bulb(3, $light-off-opacity);
+      box-shadow: 0px $globe-height/6 $globe-width*2 $globe-spread bulb(3, 0.2);}
   }
 
   /* more space for lights */

@@ -6,3 +6,13 @@
   }
   @return 0
 }
+
+// Bulb color n (1..3) from the theme settings bulb_color_1..3, read through
+// the CSS custom properties set on .lightrope. With an alpha below 1 it
+// returns a transparent variant via color-mix(), so any hex color works.
+@function bulb($n, $alpha: 1) {
+  @if $alpha == 1 {
+    @return var(--xmas-bulb-#{$n});
+  }
+  @return color-mix(in srgb, var(--xmas-bulb-#{$n}) #{$alpha * 100%}, transparent);
+}

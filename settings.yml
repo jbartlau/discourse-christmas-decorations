@@ -2,6 +2,21 @@ enable_lights:
   default: true
   description: "Enable lights?"
 
+bulb_color_1:
+  type: string
+  default: "#95d041"
+  description: "Color of the first bulb type (hex, e.g. #95d041). Default: green."
+
+bulb_color_2:
+  type: string
+  default: "#0ba2b3"
+  description: "Color of the second bulb type (hex, e.g. #0ba2b3). Default: teal."
+
+bulb_color_3:
+  type: string
+  default: "#1168cd"
+  description: "Color of the third bulb type (hex, e.g. #1168cd). Default: blue."
+
 enable_hats:
   default: true
   description: "Show hat on avatars?"
