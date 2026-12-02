@@ -114,6 +114,17 @@
     margin-top: 15px;
   }
 
+  /* desktop: keep the rope (wire + sockets) below the sticky header
+     and make room for it above the page content */
+  .desktop-view {
+    .lightrope {
+      margin-top: -24px;
+    }
+    #main-outlet {
+      padding-top: 46px;
+    }
+  }
+
   /* mobile */
   .mobile-view .lightrope {
       margin-top: -36px;
